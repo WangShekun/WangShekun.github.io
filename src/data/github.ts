@@ -58,7 +58,7 @@ type GitHubRepository = {
   archived?: unknown;
 };
 
-// Public metadata checked on 2026-11-03. Also serves readers without JavaScript.
+// Public metadata checked on 2026-12-16. Also serves readers without JavaScript.
 export const repositoryFallback: Repository[] = [
   {
     name: "paraview-su2-reader",
@@ -70,9 +70,27 @@ export const repositoryFallback: Repository[] = [
     archived: false,
   },
   {
+    name: "aPC",
+    description:
+      "MATLAB implementation of arbitrary polynomial chaos for surrogate modeling, uncertainty quantification, and sensitivity analysis.",
+    language: "MATLAB",
+    stars: 0,
+    fork: false,
+    archived: false,
+  },
+  {
+    name: "GE-aPC-K",
+    description:
+      "MATLAB implementation of gradient-enhanced arbitrary polynomial chaos Kriging with projected-gradient surrogate models.",
+    language: "MATLAB",
+    stars: 0,
+    fork: false,
+    archived: false,
+  },
+  {
     name: "idwarp",
     description: "IDWarp is a mesh warping package for the MACH framework.",
-    language: null,
+    language: "Fortran",
     stars: 0,
     fork: true,
     archived: false,
@@ -81,7 +99,7 @@ export const repositoryFallback: Repository[] = [
     name: "pygeo",
     description:
       "pyGeo provides geometric design variables and constraints suitable for gradient-based optimization.",
-    language: null,
+    language: "Python",
     stars: 0,
     fork: true,
     archived: false,
