@@ -67,11 +67,11 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "Gradient-Residual Aware Subspace-Enhanced Arbitrary Polynomial Chaos-Kriging for High-Dimensional Surrogate Modeling",
-    venue: "Engineering with Computers",
-    year: "2026",
+      "Gradient-residual aware subspace-enhanced arbitrary polynomial chaos-Kriging for high-dimensional surrogate modeling",
+    venue: "Engineering with Computers · 43(1), Article 29",
+    year: "2027",
     note: "Published",
-    href: undefined,
+    href: "https://doi.org/10.1007/s00366-026-02473-4",
     abstract:
       "To address complex engineering modeling problems with limited high-fidelity data, this paper establishes a gradient-enhanced arbitrary polynomial chaos-Kriging (GE-aPCK) model. It combines an arbitrary polynomial chaos trend with a Gaussian-process residual and uses function values and gradients to constrain both global and local response components. Because full gradient augmentation introduces one derivative channel per input variable, its training system becomes expensive in high dimensions. We therefore develop a low-rank extension of GE-aPCK based on the Gradient-Residual Aware Subspace (GRAS). The resulting formulation replaces coordinate-wise gradients with a small number of projected directional derivatives, reducing the augmented system while preserving the universal Kriging predictor and the validity of the projected covariance. GRAS constructs the projection basis by combining gradient-norm sample weighting with a residual-correction subspace from a pilot polynomial trend. The residual rank is selected by balancing pilot-regression error and unrecovered gradient energy, so retained directions reflect dominant gradient activity and trend-unexplained derivative content. Across analytical, PDE, and aerodynamic benchmarks, GRAS generally improves over arbitrary polynomial chaos-Kriging (aPCK) and approaches the accuracy of full GE-aPCK. It reduces surrogate-training time by over 200-fold in the 50-dimensional heat-transfer case. In the 40-variable aerodynamic case at Ntrain = 300, rank-5 GRAS reduces RelMSE by factors of 1.5–7.8 and training time by factors of 66.6–224 relative to full GE-aPCK across the three outputs.",
   },
