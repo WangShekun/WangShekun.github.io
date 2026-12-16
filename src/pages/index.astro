@@ -178,6 +178,8 @@ const publicationGroups = [
       >
         <div class="section-heading reveal">
           <h2 id="publications-title">Publications</h2>
+          <div class="publication-profiles">
+          <a class="text-link" href={profile.googleScholar} target="_blank" rel="noopener"><Icon name="scholar" /> Google Scholar</a>
           <a
             class="text-link"
             href={profile.orcid}
@@ -186,6 +188,7 @@ const publicationGroups = [
           >
             <Icon name="orcid" /> ORCID profile
           </a>
+          </div>
         </div>
         <div class="publication-tabs" role="tablist" aria-label="Publication type" hidden>
           {publicationGroups.map((group, index) => (
@@ -207,22 +210,21 @@ const publicationGroups = [
           <div class="publication-group" id={group.id}>
             <h3 class="publication-group-title" id={`${group.id}-title`}>{group.title}</h3>
             <ol class="publication-list" aria-labelledby={`${group.id}-title`}>
-              {group.papers.map((paper, index) => (
+              {group.papers.map((paper) => (
                 <li class="reveal">
-                  <span class="publication-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  <span class="publication-number">{paper.year}</span>
                   <div class="publication-content">
-                    <p class="publication-venue">{paper.venue}</p>
                     <h4>
                       {paper.href ? (
                         <a href={paper.href} target="_blank" rel="noopener">
                           {paper.title}
+                          <svg class="paper-arrow" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
                         </a>
                       ) : (
                         paper.title
                       )}
                     </h4>
+                    <p class="publication-venue">{paper.venue}</p>
                     {paper.context && <p class="publication-context">{paper.context}</p>}
                     {paper.abstract && (
                       <details class="publication-abstract">
@@ -235,7 +237,6 @@ const publicationGroups = [
                       </details>
                     )}
                   </div>
-                  <span class="publication-year">{paper.year}</span>
                 </li>
               ))}
             </ol>

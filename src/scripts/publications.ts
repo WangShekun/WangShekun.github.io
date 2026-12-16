@@ -9,6 +9,12 @@ if (section && tabList && viewport && track && tabs.length === panels.length && 
   let activeIndex = 0;
   let printing = false;
 
+  const alignIndicator = () => {
+    const active = tabs[activeIndex];
+    tabList.style.setProperty("--tab-left", `${active.offsetLeft}px`);
+    tabList.style.setProperty("--tab-width", String(active.offsetWidth));
+  };
+
   const updateHeight = () => {
     if (!printing) viewport.style.height = `${panels[activeIndex].getBoundingClientRect().height}px`;
   };
@@ -30,6 +36,7 @@ if (section && tabList && viewport && track && tabs.length === panels.length && 
       tab.tabIndex = tabIndex === index ? 0 : -1;
     });
     updatePanelAccess();
+    alignIndicator();
     track.style.transform = `translateX(${-100 * index}%)`;
     viewport.scrollLeft = 0;
     updateHeight();
@@ -71,6 +78,9 @@ if (section && tabList && viewport && track && tabs.length === panels.length && 
   window.addEventListener("hashchange", selectFromHash);
 
   const observer = new ResizeObserver(updateHeight);
+  const indicatorObserver = new ResizeObserver(alignIndicator);
+  tabs.forEach((tab) => indicatorObserver.observe(tab));
+  indicatorObserver.observe(tabList);
   panels.forEach((panel) => observer.observe(panel));
 
   window.addEventListener("beforeprint", () => {

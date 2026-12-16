@@ -68,7 +68,7 @@ export const publications: Publication[] = [
   {
     title:
       "Gradient-residual aware subspace-enhanced arbitrary polynomial chaos-Kriging for high-dimensional surrogate modeling",
-    venue: "Engineering with Computers · 43(1), Article 29",
+    venue: "Engineering with Computers",
     year: "2027",
     note: "Published",
     href: "https://doi.org/10.1007/s00366-026-02473-4",
