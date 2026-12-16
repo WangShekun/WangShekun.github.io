@@ -27,9 +27,20 @@ applyTheme(preference ?? "dark");
 if (toggle) toggle.hidden = false;
 
 toggle?.addEventListener("click", () => {
-  preference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(preference);
+  preference = (preference ?? "dark") === "dark" ? "light" : "dark";
   try { localStorage.setItem("theme", preference); } catch {}
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    applyTheme(preference);
+    return;
+  }
+  const rect = toggle.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const style = document.documentElement.style;
+  style.setProperty("--theme-origin", `${x}px ${y}px`);
+  style.setProperty("--theme-radius", `${Math.ceil(radius)}px`);
+  document.startViewTransition(() => applyTheme(preference ?? "dark"));
 });
 
 window.addEventListener("storage", (event) => {
