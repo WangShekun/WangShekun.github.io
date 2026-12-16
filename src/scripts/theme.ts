@@ -1,7 +1,6 @@
 type Theme = "light" | "dark";
 
 const toggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 
 const savedTheme = (): Theme | null => {
   try {
@@ -24,7 +23,7 @@ const applyTheme = (theme: Theme) => {
   );
 };
 
-applyTheme(preference ?? (systemTheme.matches ? "dark" : "light"));
+applyTheme(preference ?? "dark");
 if (toggle) toggle.hidden = false;
 
 toggle?.addEventListener("click", () => {
@@ -33,12 +32,8 @@ toggle?.addEventListener("click", () => {
   try { localStorage.setItem("theme", preference); } catch {}
 });
 
-systemTheme.addEventListener("change", () => {
-  if (!preference) applyTheme(systemTheme.matches ? "dark" : "light");
-});
-
 window.addEventListener("storage", (event) => {
   if (event.key !== "theme" && event.key !== null) return;
   preference = savedTheme();
-  applyTheme(preference ?? (systemTheme.matches ? "dark" : "light"));
+  applyTheme(preference ?? "dark");
 });
