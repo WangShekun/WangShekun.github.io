@@ -146,8 +146,12 @@ em {
   background: var(--bg);
 }
 .wordmark {
-  font: 48px var(--serif);
-  letter-spacing: -4px;
+  font: 500 clamp(26px, 2.2vw, 34px)/1.1 var(--serif);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .wordmark span {
   color: var(--highlight);
@@ -243,7 +247,7 @@ nav a[aria-current]:after {
   padding-block: 32px 88px;
   overflow: clip;
 }
-.byline, .scroll-cue, .figure-label {
+.scroll-cue, .figure-label {
   display: flex;
   align-items: center;
   gap: 15px;
@@ -253,19 +257,22 @@ nav a[aria-current]:after {
   text-transform: uppercase;
   color: var(--muted);
 }
-.byline {
-  color: var(--accent);
-  font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 32px;
-}
-.byline:before, .figure-label i:after {
+.figure-label i:after {
   content: '';
   width: 42px;
   height: 1px;
   background: currentColor;
 }
-.byline:before { background: var(--sample); }
+.hero-quote {
+  width: fit-content;
+  margin-bottom: 1.25rem;
+}
+.quote-credit {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font: italic 1rem/1.4 var(--serif);
+  text-align: right;
+}
 .focus-line {
   font-size: clamp(19px, 1.62vw, 26px);
   max-width: 45ch;
@@ -1115,9 +1122,6 @@ h2 em {
   .theme-toggle {
     margin-left: auto;
   }
-  .wordmark {
-    font-size: 44px;
-  }
   .menu-toggle {
     display: flex;
     margin-left: 0;
@@ -1227,7 +1231,7 @@ h2 em {
     --section-space: 42px;
   }
   .wordmark {
-    font-size: 42px;
+    font-size: clamp(20px, 6vw, 26px);
   }
   .hero-stage {
     grid-template-columns: 1fr;
@@ -1236,7 +1240,6 @@ h2 em {
     justify-items: center;
   }
   .hero-copy { width: min(100%, 480px); }
-  .byline { font-size: 15px; margin-bottom: 20px; }
   .hero-links { margin-top: 22px; gap: 4px; flex-wrap: wrap; }
   .hero-links .cv-link { margin-right: 6px; padding-inline: 16px; gap: 10px; }
   .focus-line { margin-top: 14px; font-size: 18px; }
@@ -1339,7 +1342,6 @@ h2 em {
 @media (max-width: 600px) and (max-height: 720px) {
   :root { --header-height: 62px; }
   .hero-stage { padding-block: 16px 60px; gap: 4px; }
-  .byline { margin-bottom: 14px; }
   .focus-line { font-size: 17px; line-height: 1.42; margin-top: 8px; }
   .hero-links { margin-top: 14px; }
   .figure-controls, .scroll-cue { bottom: 8px; }
